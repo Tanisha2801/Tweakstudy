@@ -75,7 +75,7 @@ $title = urldecode($_REQUEST['title'] ?? '');
 $text  = urldecode($_REQUEST['msg'] ?? '');
 $link  = urldecode($_REQUEST['link'] ?? '');
 $img   = urldecode($_REQUEST['img'] ?? '');
-$img   = $img === '' ? '' : 'https://tweakstudy.com/admin/images/notification/' . $img;
+$img   = $img === '' ? '' : SITE_URL . '/admin/images/notification/' . $img;
 $uid   = $_REQUEST['uid'] ?? '';
 
 if ($uid !== '') {

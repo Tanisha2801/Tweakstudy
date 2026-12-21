@@ -63,7 +63,7 @@ else if($_REQUEST["action"]=="updateProfile")
       $type = $_REQUEST["type"];
   if($type=='facebook')
   {
-      $image = "https://tweakstudy.com/uploads/profilePics/".$uid.".jpg";
+      $image = SITE_URL."/uploads/profilePics/".$uid.".jpg";
   }
   else
   {
@@ -94,11 +94,11 @@ else if($_REQUEST['action']=="subject")
 	  $sub=str_replace("'","*",$sub);
 	  if($_REQUEST['branch']=='')
 	  {
-	  $query = "SELECT id,name,sub_code,CONCAT('https://tweakstudy.com/admin/images/',image) as image FROM `subject` WHERE name like '%".$sub."%'  order by name";		  
+	  $query = "SELECT id,name,sub_code,CONCAT('".SITE_URL."/admin/images/',image) as image FROM `subject` WHERE name like '%".$sub."%'  order by name";		  
 	  }
 	  else
 	  {
-	  $query = "SELECT id,name,sub_code,CONCAT('https://tweakstudy.com/admin/images/',image) as image FROM `subject` WHERE name like '%".$sub."%' and b_id='".$_REQUEST['branch']."' order by name";		  
+	  $query = "SELECT id,name,sub_code,CONCAT('".SITE_URL."/admin/images/',image) as image FROM `subject` WHERE name like '%".$sub."%' and b_id='".$_REQUEST['branch']."' order by name";		  
 	  }	  
 
 	  getSubjectjson($query);
@@ -337,7 +337,7 @@ function getProfile($query)
         }
         else
         {
-            $product["imagePath"]=htmlspecialchars("https://tweakstudy.com/uploads/profilePics/").$row["image"];
+            $product["imagePath"]=htmlspecialchars(SITE_URL."/uploads/profilePics/").$row["image"];
         }
          array_push($response["data"], $product);  
     }
@@ -400,7 +400,7 @@ function getPaperJson($query)
 		  }
 			if(mysqli_num_rows($result2)>0)
 			{
-						$product["dlink"]="https://tweakstudy.com/admin/upload/papers/".$row["sub_id"]."/".rawurlencode($row2["link"]);
+						$product["dlink"]=SITE_URL."/admin/upload/papers/".$row["sub_id"]."/".rawurlencode($row2["link"]);
 			}
 			else
 			{
@@ -469,7 +469,7 @@ function getloginjson($email,$pass)
                      }
                      else
                      {
-                         $status["image"]=htmlspecialchars("https://tweakstudy.com/uploads/profilePics/").$row["image"];
+                         $status["image"]=htmlspecialchars(SITE_URL."/uploads/profilePics/").$row["image"];
                      }
 					}
 					else

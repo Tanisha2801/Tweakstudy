@@ -57,7 +57,7 @@ if (isset($_COOKIE["captcha_check"]) && ($_COOKIE["captcha_check"] ?? '')=="done
 	{
 		if($FileN == '')
 		{
-			$str="INSERT INTO reg(`fname`,`lname`,`userid`,`password`,`dob`,`email`,`clg_name`,`contact_no`,`device_id`, `warning_count`, `status`,`gender`,`confirmed`,`type`) VALUES ('".htmlentities($fname)."','".htmlentities($lname)."','".htmlentities($uname)."','".htmlentities($pass)."','".htmlentities($dob)."','".htmlentities($email)."','".htmlentities($cname)."','".htmlentities($mno)."','".htmlentities($d_id)."','0', 'unblock','".htmlentities($gender)."','yes','".htmlentities($type)."')";	
+			$str="INSERT INTO reg(`fname`,`lname`,`userid`,`password`,`dob`,`email`,`clg_name`,`contact_no`,`image`,`device_id`, `warning_count`, `status`,`gender`,`confirmed`,`type`) VALUES ('".htmlentities($fname)."','".htmlentities($lname)."','".htmlentities($uname)."','".htmlentities($pass)."','".htmlentities($dob)."','".htmlentities($email)."','".htmlentities($cname)."','".htmlentities($mno)."','','".htmlentities($d_id)."','0', 'unblock','".htmlentities($gender)."','yes','".htmlentities($type)."')";	
 			
 			if($db->insert($str))
 					{
@@ -72,7 +72,7 @@ unset($_COOKIE['captcha_check']);
 					    
 unset($_COOKIE['captcha_check']);
     setcookie('captcha_check', '', time() - 3600, '/'); 
-						header("location:register.php");
+						header("location:register.php?msg=regfail");
 					}
 		}
 		else
@@ -102,7 +102,7 @@ unset($_COOKIE['captcha_check']);
 						
 						unlink($target_file);
 
-						header("location:register.php");
+						header("location:register.php?msg=regfail");
 						
 					}
 				}
@@ -115,7 +115,7 @@ unset($_COOKIE['captcha_check']);
 			
 			unlink($target_file);
 
-			header("location:register.php");
+			header("location:register.php?msg=regfail");
 			
 			
 		//	header("location:tempcon.php?msg2=ex");	
@@ -525,6 +525,20 @@ else
 </script>
 
  <?php
+ if(isset($_REQUEST["msg"]) && ($_REQUEST["msg"] ?? '')=="regfail")
+{
+?>
+  <div class="dima-alert dima-alert-error">
+      <button type="button" class="close" data-dismiss="alert">×</button>
+      <h4 class="header-alert">Registration failed</h4>
+      <p>Registration failed. The username may already exist, or there was a problem saving your data. Please try again.</p>
+  </div>
+  <script>
+  // remove ?msg=regfail from the address bar so a refresh does not show the message again
+  if (window.history && history.replaceState) { history.replaceState(null, '', location.pathname); }
+  </script>
+<?php
+}
  if(isset($_REQUEST["msg"]) && ($_REQUEST["msg"] ?? '')=="error_forgot")
 {
 ?>

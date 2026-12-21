@@ -11,7 +11,11 @@ class DB_Connect
 		if (trim((string)$query) === "") {
 			return false;
 		}
-		return mysqli_query($this->con1, $query);
+		$res = mysqli_query($this->con1, $query);
+		if ($res === false) {
+			error_log("SQL error: " . mysqli_error($this->con1) . " | " . substr((string)$query, 0, 30));
+		}
+		return $res;
 	}
 	// constructor
 	function __construct()
