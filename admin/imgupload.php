@@ -9,7 +9,14 @@ $id=isset($_REQUEST["id"])?($_REQUEST["id"] ?? ''):"";
 if(isset($_REQUEST["upload"]))
 {
 	
+	require_once __DIR__ . '/../upload_check.php';
 	$img_nm=$_FILES["img1"]["name"];
+	$real_ext=ts_upload_image($_FILES["img1"]["tmp_name"] ?? '');
+	if(!$real_ext)
+	{
+		echo "<font color='red'>Please choose a JPG, PNG, GIF or WEBP image up to 2 MB.</font>";
+		exit;
+	}
 	
 		$sid=($_REQUEST["subid"] ?? '');
 	
@@ -22,7 +29,7 @@ if(isset($_REQUEST["upload"]))
 	
 		$Arr = explode('.',$img_nm);
 //		echo $Arr[0];exit();
-		$MainFileName =$counter.".".$Arr[1];		
+		$MainFileName =$counter.".".$real_ext;		
 //		echo $MainFileName;exit();
 		$MainFileName=str_replace(' ','',$MainFileName);
 		$MainFileName=str_replace('*','',$MainFileName);

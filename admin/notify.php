@@ -21,12 +21,16 @@ if(($_REQUEST["btnsubmit"] ?? '')<>"")
 			$ii=$_FILES["fileToUpload"]["name"];
 			if($ii!="")
 			{
-				$ext = pathinfo($ii, PATHINFO_EXTENSION);
-				$datenew=str_replace('/','_',$date);
-			    $logo=$datenew.'_'.$res.'.'.$ext;
-				move_uploaded_file($_FILES["fileToUpload"]["tmp_name"],"images/notification/".$logo);
-				$qr1="update notificationall set img='".$logo."' where id=".$res;
-				$db->update($qr1);
+				require_once __DIR__ . '/../upload_check.php';
+					$ext = ts_upload_image($_FILES["fileToUpload"]["tmp_name"] ?? '');
+					if($ext)
+					{
+						$datenew=str_replace('/','_',$date);
+						$logo=$datenew.'_'.$res.'.'.$ext;
+						move_uploaded_file($_FILES["fileToUpload"]["tmp_name"],"images/notification/".$logo);
+						$qr1="update notificationall set img='".$logo."' where id=".$res;
+						$db->update($qr1);
+					}
 			}
 			
 			$url=SITE_URL."/notification_android.php?key=".urlencode(PUSH_SECRET)."&msg=".urlencode($msg)."&title=".urlencode($title)."&link=".urlencode($link)."&img=".urlencode($img);

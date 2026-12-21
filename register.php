@@ -19,7 +19,16 @@ function getUserIpAddr(){
     return $ip;
 }
 //if (isset($_REQUEST["submit_reg"]) && ($_REQUEST["submit_reg"] ?? '')<>"")
-if (isset($_COOKIE["captcha_check"]) && ($_COOKIE["captcha_check"] ?? '')=="done")
+require_once __DIR__ . '/captcha_verify.php';
+$is_post = (($_SERVER['REQUEST_METHOD'] ?? '')==='POST');
+// the captcha is verified with Google on the server; a cookie or form field can not replace it
+$captcha_passed = $is_post && ts_recaptcha_ok();
+if ($is_post && ($_POST['mode'] ?? '')==='insert' && !$captcha_passed)
+{
+	header("location:register.php?msg=captcha");
+	exit;
+}
+if ($captcha_passed)
 {
 	
 	$mode=($_REQUEST["mode"] ?? '');
@@ -34,14 +43,24 @@ if (isset($_COOKIE["captcha_check"]) && ($_COOKIE["captcha_check"] ?? '')=="done
 	$mno = ($_REQUEST["mno"] ?? '');
 	$gender = ($_REQUEST["gender"] ?? '');
 	
-	$filename= ($_REQUEST["uname"] ?? '');
-	$FileN = $_FILES["fileToUpload"]["name"];
-	$FileA = explode(".",$FileN);
-	$FileNameReal = $filename.".".$FileA[1];
+	require_once __DIR__ . '/upload_check.php';
+	$filename= ts_safe_name($_REQUEST["uname"] ?? '', 'user');
+	$FileN = $_FILES["fileToUpload"]["name"] ?? '';
 	$target_dir = "uploads/profilePics/";
-	$target_file = $target_dir . basename($_FILES["fileToUpload"]["name"]);
-	$imageFileType = pathinfo($target_file,PATHINFO_EXTENSION);
-
+	$imageFileType = '';
+	if($FileN != '')
+	{
+		// judge the file by its real content, not its name
+		$imageFileType = ts_upload_image($_FILES["fileToUpload"]["tmp_name"] ?? '');
+		if(!$imageFileType)
+		{
+			unset($_COOKIE['captcha_check']);
+			setcookie('captcha_check', '', time() - 3600, '/');
+			header("location:register.php?msg=badfile");
+			exit;
+		}
+	}
+	$FileNameReal = $filename.".".$imageFileType;
 	$target_file = $target_dir.$filename.".".$imageFileType;
 	//echo $target_file."";
     $ip=getUserIpAddr();
@@ -525,6 +544,32 @@ else
 </script>
 
  <?php
+ if(isset($_REQUEST["msg"]) && ($_REQUEST["msg"] ?? '')=="captcha")
+{
+?>
+  <div class="dima-alert dima-alert-error">
+      <button type="button" class="close" data-dismiss="alert">×</button>
+      <h4 class="header-alert">Captcha not verified</h4>
+      <p>Please tick "I'm not a robot" and try again.</p>
+  </div>
+  <script>
+  if (window.history && history.replaceState) { history.replaceState(null, '', location.pathname); }
+  </script>
+<?php
+}
+ if(isset($_REQUEST["msg"]) && ($_REQUEST["msg"] ?? '')=="badfile")
+{
+?>
+  <div class="dima-alert dima-alert-error">
+      <button type="button" class="close" data-dismiss="alert">×</button>
+      <h4 class="header-alert">Picture not accepted</h4>
+      <p>Please choose a JPG, PNG, GIF or WEBP picture up to 2 MB, or leave the picture empty.</p>
+  </div>
+  <script>
+  if (window.history && history.replaceState) { history.replaceState(null, '', location.pathname); }
+  </script>
+<?php
+}
  if(isset($_REQUEST["msg"]) && ($_REQUEST["msg"] ?? '')=="regfail")
 {
 ?>

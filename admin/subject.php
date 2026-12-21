@@ -1,6 +1,7 @@
 
 <?php
 include("header.php");
+require_once __DIR__ . '/../upload_check.php';
 
 if(($_REQUEST["btnsubmit"] ?? '')<>"")
 {
@@ -35,7 +36,7 @@ if(($_REQUEST["btnsubmit"] ?? '')<>"")
 				$ext = pathinfo($ii, PATHINFO_EXTENSION);
 			$logo='logo'.$id1.'.'.$ext;
 			//echo $logo;
-		  if(strtolower($ext)=="jpg" || strtolower($ext)=="jpeg" || strtolower($ext)=="png")
+		  if((strtolower($ext)=="jpg" || strtolower($ext)=="jpeg" || strtolower($ext)=="png") && ts_upload_image($_FILES["fileToUpload"]["tmp_name"] ?? ''))
                 {
                     move_uploaded_file($_FILES["fileToUpload"]["tmp_name"],"images/".$logo);
                     $qr1="update subject set image='".$logo."' where id=".$id1;
@@ -59,7 +60,7 @@ if(($_REQUEST["btnsubmit"] ?? '')<>"")
 			
 			$ext = pathinfo($ii, PATHINFO_EXTENSION);
 				$logo='logo'.$dtl.'.'.$ext;
-				    if(strtolower($ext)=="jpg" || strtolower($ext)=="jpeg" || strtolower($ext)=="png") {
+				    if((strtolower($ext)=="jpg" || strtolower($ext)=="jpeg" || strtolower($ext)=="png") && ts_upload_image($_FILES["fileToUpload"]["tmp_name"] ?? '')) {
 				unlink('images/'.($_REQUEST["old"] ?? ''));
 				move_uploaded_file($_FILES["fileToUpload"]["tmp_name"],"images/".$logo);
 				    }
@@ -106,7 +107,7 @@ if(($_REQUEST["btnupdate"] ?? '')<>"")
 			$ext = pathinfo($ii, PATHINFO_EXTENSION);
 				$logo='logo'.$dtl.'.'.$ext;
 				
-			if(strtolower($ext)=="jpg" || strtolower($ext)=="jpeg" || strtolower($ext)=="png") {
+			if((strtolower($ext)=="jpg" || strtolower($ext)=="jpeg" || strtolower($ext)=="png") && ts_upload_image($_FILES["fileToUpload"]["tmp_name"] ?? '')) {
                 unlink('images/' . ($_REQUEST["old"] ?? ''));
                 move_uploaded_file($_FILES["fileToUpload"]["tmp_name"], "images/" . $logo);
             }

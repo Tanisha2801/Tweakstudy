@@ -17,14 +17,20 @@ require('constant.php');
     $fileToUpload  = filter_var($_POST["fileToUpload"], FILTER_SANITIZE_STRING);
     $ip=getUserIpAddr();
     $type ="site -".$ip;
-    $FileN = $_FILES["fileToUpload"]["name"];
-	$FileA = explode(".",$FileN);
-	$FileNameReal = $filename.".".$FileA[1];
-	$target_dir = "uploads/profilePics/";
-	$target_file = $target_dir . basename($_FILES["fileToUpload"]["name"]);
-	$imageFileType = pathinfo($target_file,PATHINFO_EXTENSION);
-
-	$target_file = $target_dir.$filename.".".$imageFileType;
+    require_once __DIR__ . '/../upload_check.php';
+    $filename = ts_safe_name($uname, 'user');
+    $FileN = $_FILES["fileToUpload"]["name"] ?? '';
+    $target_dir = "uploads/profilePics/";
+    $imageFileType = '';
+    if($FileN != '')
+    {
+        $imageFileType = ts_upload_image($_FILES["fileToUpload"]["tmp_name"] ?? '');
+        if(!$imageFileType) {
+            die(json_encode(array('type'=>'error', 'text' => 'Picture must be a JPG, PNG, GIF or WEBP up to 2 MB.')));
+        }
+    }
+    $FileNameReal = $filename.".".$imageFileType;
+    $target_file = $target_dir.$filename.".".$imageFileType;
     if(empty($fname)) {
 		$empty[] = "<b>First Name</b>";
 	}

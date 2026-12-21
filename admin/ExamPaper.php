@@ -1,5 +1,6 @@
 <?php
 include("header.php");
+require_once __DIR__ . '/../upload_check.php';
 
 
 if (($_REQUEST["btnsubmit"] ?? '') <> "") {
@@ -52,7 +53,7 @@ if (($_REQUEST["btnsubmit"] ?? '') <> "") {
         $id1 = mysqli_insert_id($db->con1);
 
 
-        if (strtolower($filearray[1]) == "pdf") {
+        if (strtolower($filearray[1]) == "pdf" && ts_upload_is_pdf($filepath)) {
 
 
             if (!file_exists($target_dir . $sub)) {
@@ -106,7 +107,7 @@ if (($_REQUEST["btnsubmit"] ?? '') <> "") {
             $updt = 1;
         }
 
-        if (strtolower($filearray[1]) == "pdf") {
+        if (strtolower($filearray[1]) == "pdf" && ts_upload_is_pdf($filepath)) {
 
           
             unlink($target_dir . $link_update . "/" . $hid_pdf);
@@ -217,7 +218,7 @@ if (($_REQUEST["btnupdate"] ?? '') <> "") {
         $updt = 1;
     }
 
-    if (strtolower($filearray[1]) == "pdf") {
+    if (strtolower($filearray[1]) == "pdf" && ts_upload_is_pdf($filepath)) {
         unlink($target_dir . $unlink_file . "/" . $hid_pdf);
         if (!file_exists($target_dir . $sub)) {
             mkdir($target_dir . $sub, 0777, true);

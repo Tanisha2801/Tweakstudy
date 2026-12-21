@@ -228,7 +228,9 @@ else if($_REQUEST["action"]=="uploadProfilePic")
     $response=array();
     $product = array();
 	$response["data"]= array();
-    if(move_uploaded_file($imagePath,"../uploads/profilePics/".$uid.".jpg"))
+    require_once __DIR__ . '/upload_check.php';
+    $uid = ts_safe_name($uid, 'user');
+    if(ts_upload_image($imagePath) && move_uploaded_file($imagePath,__DIR__."/uploads/profilePics/".$uid.".jpg"))
     {
         $product["value"]="success";
     }

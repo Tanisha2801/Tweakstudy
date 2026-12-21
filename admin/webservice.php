@@ -227,11 +227,13 @@ else if($_REQUEST["action"]=="uploadProfilePic")
     $uid = $_REQUEST["uid"];
      $imageName = $_FILES["myFile"]["name"];
     $imagePath = $_FILES["myFile"]["tmp_name"];
-    echo "ext==".$ext = pathinfo($imageName, PATHINFO_EXTENSION);
+    require_once __DIR__ . '/../upload_check.php';
+    $uid = ts_safe_name($uid, 'user');
+    $ext = ts_upload_image($imagePath);
     $response=array();
     $product = array();
 	$response["data"]= array();
-    if(move_uploaded_file($imagePath,"../uploads/profilePics/".$uid.".".$ext))
+    if($ext && move_uploaded_file($imagePath,"../uploads/profilePics/".$uid.".".$ext))
     {
         $product["value"]="success";
     }
