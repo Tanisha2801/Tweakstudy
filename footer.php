@@ -1,5 +1,17 @@
 </div>
 </div>
+<script>
+/* Missing uploaded images: comment avatars get a default picture, other broken images are hidden. */
+(function(){
+  var AV="images/user.svg";
+  function fix(i){
+    if(i.dataset.fixed){return;} i.dataset.fixed="1";
+    if(i.parentNode && i.parentNode.tagName==="A" && i.parentNode.getAttribute("href")==="" && i.getAttribute("alt")===""){ i.src=AV; } else { i.style.display="none"; }
+  }
+  document.addEventListener("error",function(e){ if(e.target && e.target.tagName==="IMG"){ fix(e.target); } },true);
+  window.addEventListener("load",function(){ document.querySelectorAll("img").forEach(function(i){ if(i.complete && i.naturalWidth===0 && i.src){ fix(i); } }); });
+})();
+</script>
 </body>
           
 <style>

@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../config_load.php';
     require_once __DIR__ . '/../mail_lib.php'; //library added in download source.
 error_reporting(E_ALL);
     $msg  = 'Hello World';

@@ -1,6 +1,6 @@
 <?php
 // Database class for the mobile API (mysqli). Credentials come from config.php.
-require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/../../config_load.php';
 
 class DB_Connect {
     public $con1;

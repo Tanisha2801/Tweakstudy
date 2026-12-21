@@ -465,7 +465,7 @@ word-spacing: 0.01em !important;
 												}
 												else
 												{?>
-                                                	 <a data-animated-link="fadeOut" href=""><img src="images/user.png" alt=""> </a>
+                                                	 <a data-animated-link="fadeOut" href=""><img src="images/user.svg" alt=""> </a>
 												<?php	
 												}
 												?>

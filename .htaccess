@@ -1,4 +1,13 @@
-# Block config, logs and backups from the web (Apache 2.4)
+# Block config, logs, dumps and backups from the web.
+# The rewrite rules work on Apache AND OpenLiteSpeed (CyberPanel); the
+# FilesMatch block below only works on Apache 2.4 and is kept as a second layer.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(config|config\.sample|config_load|tweakstudy-config)\.php$ - [F,L]
+RewriteRule ^error_log$ - [F,L]
+RewriteRule \.(sql|log|bak|zip|md)$ - [F,L]
+</IfModule>
+
 <FilesMatch "^(config(\.sample)?\.php|error_log|.*\.(sql|log|zip|bak|md))$">
     Require all denied
 </FilesMatch>

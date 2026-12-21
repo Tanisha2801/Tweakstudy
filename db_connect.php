@@ -24,7 +24,7 @@ class DB_Connect
 	public function connect()
 	{
 
-		require_once __DIR__ . '/config.php';
+		require_once __DIR__ . '/config_load.php';
 		mysqli_report(MYSQLI_REPORT_OFF); // PHP 8.1+ throws by default; keep old behaviour
 		$con = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME) or die("Connection Failed...!");
 		mysqli_set_charset($con, 'utf8mb4');

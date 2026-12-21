@@ -171,9 +171,9 @@ a:hover {
 
                                                 </a>
                                                 <span  class="menu-price">
-                                                <a href="admin/upload/papers/<?php echo $que[5] ?>/<?php echo $que[9] ?>"  target="_blank">
+                                                <?php if (is_file(__DIR__."/admin/upload/papers/".($que[5] ?? "")."/".($que[9] ?? ""))) { ?><a href="admin/upload/papers/<?php echo $que[5] ?>/<?php echo $que[9] ?>"  target="_blank">
                                                 <img src="images/download-button.png" width="5px" height="5px" />
-                                                </a>
+                                                </a><?php } ?>
                                                 
                                                 </span>
 

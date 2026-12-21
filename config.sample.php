@@ -1,7 +1,9 @@
 <?php
 /*
  * Copy this file to config.php and fill in the real values.
- * config.php is blocked from the web by .htaccess. Never commit it.
+ * SAFER: save it one folder ABOVE the web root as  tweakstudy-config.php  (config_load.php
+ * looks there first), so it can never be reached by a URL.
+ * Never commit the real file. Any line you leave out gets a safe default.
  */
 
 // 'local' shows errors on screen. 'live' hides them and writes to the error log.

@@ -1,7 +1,7 @@
 <?php
 error_reporting(0);
 ob_start();
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/config_load.php';
     require_once __DIR__ . '/mail_lib.php'; //library added in download source.
 
 	$host='tweakstudy.com';
