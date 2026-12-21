@@ -1,0 +1,39 @@
+# ---- Secrets and local settings (never commit) ----
+/config.php
+.env
+*.pem
+*.key
+firebase-service-account*.json
+*service-account*.json
+
+# ---- Logs ----
+error_log
+*.log
+
+# ---- Backups and database dumps ----
+*.sql
+*.sql.gz
+*.zip
+*.bak
+*.old
+*.tmp
+
+# ---- Editor, OS and tool files ----
+.idea/
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- User-uploaded content (lives on the server, not in the code) ----
+/uploads/*
+!/uploads/.gitkeep
+/admin/upload/*
+!/admin/upload/.gitkeep
+/admin/images/notification/*
+!/admin/images/notification/.gitkeep
+
+# ---- Dependencies, if Composer or npm is added later ----
+/vendor/
+/node_modules/

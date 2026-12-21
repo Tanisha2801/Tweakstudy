@@ -1,0 +1,4 @@
+# Block config, logs and backups from the web (Apache 2.4)
+<FilesMatch "^(config(\.sample)?\.php|error_log|.*\.(sql|log|zip|bak|md))$">
+    Require all denied
+</FilesMatch>

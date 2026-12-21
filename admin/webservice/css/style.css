@@ -1,0 +1,57 @@
+/*
+Theme Name: Falco
+Theme URI: http://themes.muffingroup.com/falco
+Author: Muffin group
+Author URI: http://muffingroup.com
+Description: Falco - Premium WordPress Theme.
+License: GNU General Public License version 3.0
+License URI: http://www.gnu.org/licenses/gpl-3.0.html
+Tags: one-column, two-columns, left-sidebar, right-sidebar, fixed-width, custom-background, custom-header, custom-menu, editor-style, featured-image-header, featured-images, post-formats, theme-options, translation-ready
+Version: 1.2.12
+*/
+
+@import url("base.css");
+@import url("buttons.css");
+@import url("grid.css");
+@import url("layout.css");
+@import url("variables.css");
+@import url("shortcodes.css");
+@import url("animations.css");
+
+/* If you want to add your own css code, please do it in css/custom.css */
+
+.summernote {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: #323232;
+    line-height: 20px;
+    overflow-x: hidden;
+    font-size: 14px;
+    font-weight: 400;
+    text-rendering:optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-font-smoothing: antialiased;
+}
+.note-editor .note-toolbar {
+    background-color: #f3f3f3;
+    border-bottom: 1px solid #dfdfdf;
+    margin: 0;
+}
+
+.note-editor {
+    position: relative;
+    border: 1px solid #dfdfdf;
+}
+
+.note-editor .note-statusbar {
+    background-color: #fff;
+}
+
+.note-editor .note-statusbar .note-resizebar {
+    height: 15px;
+    border-top: 1px solid #dfdfdf;
+    padding-top: 3px;
+}
+
+.note-popover .popover .popover-content, .note-toolbar {
+    padding: 5px 0 10px 5px;
+}

@@ -1,0 +1,105 @@
+
+/******************* Background ********************/
+
+		
+	html { 
+		background-color:#f7f8f8;
+	}
+
+
+/********************** Fonts **********************/
+
+ 	body, button, input[type="submit"], input[type="reset"], input[type="button"],
+	input[type="text"], input[type="password"], input[type="email"], textarea, select {
+		/*font-family:Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif;*/
+		font-family:Helvetica Neue,Helvetica,Arial,sans-serif;
+		font-weight: normal;
+	}
+	
+	#menu > ul > li > a {
+		/*font-family:Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif;*/
+		font-family:Helvetica Neue,Helvetica,Arial,sans-serif;
+		font-weight: normal;
+		
+		font-style: normal;
+		font-variant: normal;
+		font-weight: 500;
+		
+	}
+	
+	h1 {
+		/*font-family:Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif;*/
+		font-family:Helvetica Neue,Helvetica,Arial,sans-serif;
+		font-weight: 300;
+	}
+	
+	h2 {
+		font-family:Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif;
+		font-weight: 300;
+	}
+	
+	h3 {
+		font-family:Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif;
+		font-weight: 300;
+	}
+	
+	h4 {
+		font-family:Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif;
+		font-weight: 300;
+	}
+	
+	h5 {
+		font-family:Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif;
+		font-weight: 300;
+	}
+	
+	h6 {
+		font-family:Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif;
+		font-weight: 300;
+	}
+
+
+/********************** Font sizes **********************/
+
+/* Body */
+
+	body {
+		font-size: 15px;
+				line-height: 20px;		
+	}
+	
+	#menu > ul > li > a {	
+		font-size: 17px;
+	}
+	
+/* Headings */
+
+	h1 { 
+		font-size: 45px;
+				line-height: 45px;
+	}
+	
+	h2 { 
+		font-size: 40px;
+				line-height: 40px;
+	}
+	
+	h3 {
+		font-size: 35px;
+				line-height: 37px;
+	}
+	
+	h4 {
+		font-size: 26px;
+				line-height: 30px;
+	}
+	
+	h5 {
+		font-size: 22px;
+				line-height: 24px;
+	}
+	
+	h6 {
+		font-size: 17px;
+				line-height: 20px;
+	}
